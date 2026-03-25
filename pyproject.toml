@@ -1,0 +1,70 @@
+[project]
+name = "lovi"
+version = "0.1.0"
+description = "Assistive desktop magnifier for low-vision users on Raspberry Pi"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = []
+
+[tool.uv.workspace]
+members = [
+    "apps/desktop",
+    "packages/core",
+    "packages/vision",
+    "packages/ui",
+    "packages/platform",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "pytest-cov>=5.0",
+    "ruff>=0.4",
+    "mypy>=1.10",
+]
+
+# ---------------------------------------------------------------------------
+# Ruff – linting and formatting
+# ---------------------------------------------------------------------------
+[tool.ruff]
+line-length = 88
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = []
+
+[tool.ruff.lint.isort]
+known-first-party = [
+    "lovi_core",
+    "lovi_vision",
+    "lovi_ui",
+    "lovi_platform",
+    "lovi_desktop",
+]
+
+# ---------------------------------------------------------------------------
+# Mypy – static type checking
+# ---------------------------------------------------------------------------
+[tool.mypy]
+python_version = "3.12"
+strict = true
+files = ["apps", "packages"]
+exclude = ["tests/"]
+
+# ---------------------------------------------------------------------------
+# Pytest
+# ---------------------------------------------------------------------------
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = "-v --tb=short"
+
+[tool.coverage.run]
+source = ["apps", "packages"]
+omit = ["tests/*"]
+
+[tool.coverage.report]
+show_missing = true
